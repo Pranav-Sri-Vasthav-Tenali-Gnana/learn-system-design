@@ -1,6 +1,7 @@
 // Simulators: interactive models of the ideas in the lessons. Everything runs in this tab.
 //   estimator · lb · cache · ring · limiter · quorum · queue · tail
 import { storage } from './sim-storage.js';
+import { raft } from './sim-raft.js';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -18,6 +19,7 @@ export const TOOLS = [
   ['quorum', 'Quorum replication', 'N, W, R, failed replicas, stale reads and read repair.', 'leaderless-quorums'],
   ['queue', 'Queue & backpressure', 'Producers, consumers, bursts, overflow policies and Little’s law.', 'backpressure'],
   ['storage', 'Storage engines', 'Bitcask log vs LSM-tree: memtables, SSTables, compaction, Bloom filters and amplification.', 'lsm-trees'],
+  ['raft', 'Raft consensus', 'Elections, terms, log replication, commits, crashes and partitions on a 5-node cluster.', 'consensus-raft'],
   ['tail', 'Tail latency & fan-out', 'Why p99 explodes when one request calls many servers, and how hedging helps.', 'latency-percentiles'],
 ];
 
@@ -81,7 +83,7 @@ export function renderPlayground(view, tool) {
     <div class="pg-head"><div><h2>${esc(T[1])}</h2><p class="note">${esc(T[2])} <a href="#/${T[3]}/1" style="color:var(--acc)">Related lesson →</a></p></div></div>
     <div id="pg"></div></div>`;
   const root = $('#pg', view);
-  ({ estimator, lb, cache, ring, limiter, quorum, queue, tail, storage: r => storage(r, { $, slider, select, tiles }) })[tool](root);
+  ({ estimator, lb, cache, ring, limiter, quorum, queue, tail, storage: r => storage(r, { $, slider, select, tiles }), raft: r => raft(r, { $, slider, tiles, loop }) })[tool](root);
 }
 
 /* ======================= 1. Back-of-envelope estimator ======================= */

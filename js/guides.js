@@ -29,7 +29,7 @@ export const GUIDES = {
     <p><kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Ctrl</kbd>+<kbd>Y</kbd> redo · <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd> copy/paste · <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate · <kbd>Ctrl</kbd>+<kbd>A</kbd> select all · <kbd>Del</kbd> delete · arrows nudge (<kbd>Shift</kbd> for bigger steps) · <kbd>Esc</kbd> deselect · <kbd>+</kbd>/<kbd>−</kbd> zoom.</p>`],
   'guide-sims': ['How to use the simulators', `
     <p>Each simulator is a small, honest model of one idea from the lessons. The point is not the exact numbers; it is seeing cause and effect. Use the same routine every time: <b>predict, change one thing, observe, explain</b>.</p>
-    <h3>The eight simulators</h3>
+    <h3>The simulators</h3>
     <ul><li><b>Back-of-envelope</b>: from daily users and a few ratios to QPS, storage, bandwidth, server count and cache size, with the arithmetic written out. Presets match the classic interview problems.</li>
       <li><b>Load balancer</b>: requests arrive at a rate you set; six algorithms distribute them over servers of different speeds. Click a server to kill it and watch errors with and without health checks.</li>
       <li><b>Cache & eviction</b>: a Zipf-distributed key stream against LRU, LFU, FIFO and random eviction. Try a table scan (hurts LRU) and a popularity shift (hurts LFU).</li>
@@ -37,6 +37,8 @@ export const GUIDES = {
       <li><b>Rate limiter</b>: five algorithms against steady, bursty, random and window-edge traffic; see the fixed window let 2× through.</li>
       <li><b>Quorum replication</b>: choose N, W and R, take replicas down, write and read, and see when reads go stale and what read repair fixes.</li>
       <li><b>Queue & backpressure</b>: producers, consumers, a bounded queue and three overflow policies, with utilisation and Little’s law.</li>
+      <li><b>Storage engines</b>: a Bitcask-style log against an LSM-tree with leveled or size-tiered compaction; watch write amplification, space amplification and files touched per read, with and without Bloom filters.</li>
+      <li><b>Raft consensus</b>: five nodes electing leaders and replicating a log. Crash nodes, partition the leader away, add packet loss, and see which entries commit and which get overwritten.</li>
       <li><b>Tail latency & fan-out</b>: why a request that calls 100 backends is slow far more often than any one backend, and how hedged requests help.</li></ul>
     <h3>A good session</h3>
     <ol><li>Read the related lesson first (each simulator links to it).</li>
