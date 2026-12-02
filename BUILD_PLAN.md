@@ -47,7 +47,7 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - [x] m07 Partitioning (DDIA 6, SDI1 5)
 - [x] m08 Transactions (DDIA 7)
 - [x] m09 Distributed Systems & Consensus (DDIA 8–9, SDI1 7)
-- [ ] m10 APIs, Messaging & Real Time
+- [x] m10 APIs, Messaging & Real Time
 - [ ] m11 Batch & Stream (DDIA 10–12)
 - [ ] m12 Reliability Patterns
 - [ ] m13 Operations & Architecture
