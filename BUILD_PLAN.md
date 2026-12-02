@@ -50,7 +50,7 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - [x] m10 APIs, Messaging & Real Time
 - [x] m11 Batch & Stream (DDIA 10–12)
 - [x] m12 Reliability Patterns
-- [ ] m13 Operations & Architecture
+- [x] m13 Operations & Architecture
 - [ ] m14–m17 Interview designs (all SDI Vol. 1 & 2 problems)
 - [ ] m18 Designing AI Systems
 - [ ] More simulators for later modules (replication lag, partitions/hot spots, Raft election, 2PC, LSM compaction, stream windows)
