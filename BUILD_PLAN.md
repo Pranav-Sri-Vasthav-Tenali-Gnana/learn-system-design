@@ -41,12 +41,12 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - [x] m01 Foundations (6 lessons, 270 questions)
 - [x] m02 Scaling from Zero to Millions (6 lessons, 270 questions)
 - [x] m03 Caching & CDNs (6 lessons, 270 questions)
-- [ ] m04 Data Models & Encoding (DDIA 2, 4)
-- [ ] m05 Storage Engines & Indexes (DDIA 3)
-- [ ] m06 Replication (DDIA 5)
-- [ ] m07 Partitioning (DDIA 6, SDI1 5)
-- [ ] m08 Transactions (DDIA 7)
-- [ ] m09 Distributed Systems & Consensus (DDIA 8–9, SDI1 7)
+- [x] m04 Data Models & Encoding (DDIA 2, 4)
+- [x] m05 Storage Engines & Indexes (DDIA 3)
+- [x] m06 Replication (DDIA 5)
+- [x] m07 Partitioning (DDIA 6, SDI1 5)
+- [x] m08 Transactions (DDIA 7)
+- [x] m09 Distributed Systems & Consensus (DDIA 8–9, SDI1 7)
 - [ ] m10 APIs, Messaging & Real Time
 - [ ] m11 Batch & Stream (DDIA 10–12)
 - [ ] m12 Reliability Patterns
