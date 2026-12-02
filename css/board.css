@@ -112,3 +112,11 @@ body.full .layout{grid-template-columns:1fr}body.full .side{display:none}body.fu
 .score.bad b{color:var(--bad)}.score.good b{color:var(--good)}
 @media (max-width:900px){.pg-split{grid-template-columns:1fr}.pg-lat{grid-template-columns:150px 1fr 70px}}
 .soon{font:600 10.5px "IBM Plex Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border:1px dashed var(--line2);border-radius:99px;padding:2px 8px;vertical-align:middle;margin-left:6px}
+.st-viz{display:flex;flex-direction:column;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:360px;overflow:auto}
+.st-row{display:grid;grid-template-columns:110px 1fr 140px;gap:10px;align-items:center;font-size:12.5px}
+.st-row b{font:600 12px 'IBM Plex Mono'}.st-row small{color:var(--muted);font-size:11.5px}
+.st-files{display:flex;flex-wrap:wrap;gap:3px}
+.st-file{display:inline-block;height:14px;border-radius:3px;background:color-mix(in srgb,var(--warn) 35%,var(--chip));border:1px solid var(--warn);position:relative;overflow:hidden}
+.st-file i{position:absolute;left:0;top:0;bottom:0;background:var(--good);opacity:.75}
+.st-file.mem{background:color-mix(in srgb,var(--acc2) 40%,var(--chip));border-color:var(--acc2)}
+.st-file.lv{background:color-mix(in srgb,var(--acc) 35%,var(--chip));border-color:var(--acc)}

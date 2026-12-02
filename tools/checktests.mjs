@@ -10,10 +10,10 @@ const only = process.argv.slice(2);
 const WANT = { m: 20, o: 12, t: 10, c: 3 };
 // First number in an option: "~1,200/s" → 1200 · "12k" → 12000 · "1.5M" → 1.5e6 · "55 PB" → 55 · "5.8" → 5.8
 function num(s) {
-  const m = String(s).replace(/,/g, '').match(/(-?\d+(?:\.\d+)?)(?:e(-?\d+))?\s*([kKMB](?![a-zA-Z]))?/);
+  const m = String(s).replace(/,/g, '').match(/(-?\d+(?:\.\d+)?)(?:e(-?\d+))?\s*(thousand|million|billion|trillion|[kKMB](?![a-zA-Z]))?/);
   if (!m) return null;
   let v = parseFloat(m[1]) * (m[2] ? Math.pow(10, +m[2]) : 1);
-  if (m[3]) v *= { k: 1e3, K: 1e3, M: 1e6, B: 1e9 }[m[3]];
+  if (m[3]) v *= { k: 1e3, K: 1e3, M: 1e6, B: 1e9, thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12 }[m[3]];
   return v;
 }
 let total = 0, problems = 0, lessonsWithBanks = 0, calcs = 0;
