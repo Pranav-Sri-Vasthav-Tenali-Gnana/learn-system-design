@@ -425,7 +425,7 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY sales_by_day;` },
     an: { x: 180, y: 300, l: 'Analyzer', i: 'cut', sub: 'tokenise · lowercase · stem', w: 210, t2: 'worker' },
     inv: { k: 'chips', x: 620, y: 200, w: 400, l: 'INVERTED INDEX (term → postings)', c: ['red → d1, d3', 'run → d1, d2', 'shoe → d1, d2', 'trail → d2', 'winter → d3', 'coat → d3'] },
     q: { k: 'user', x: 620, y: 420, n: 1, l: 'Query: “red shoes”' },
-    note: { k: 'text', x: 900, y: 420, w: 220, l: 'NOTE', t: '—' },
+    note: { k: 'text', x: 880, y: 420, w: 220, l: 'NOTE', t: '—' },
   },
   steps: [
     { tag: 'SETUP', n: 'Search', h: 'Finding documents by words',

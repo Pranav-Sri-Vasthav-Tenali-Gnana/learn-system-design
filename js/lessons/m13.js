@@ -10,7 +10,7 @@ export default {
     m: { k: 'db', x: 720, y: 110, l: 'Metrics TSDB', i: 'chart', sub: 'Prometheus', w: 180, t2: 'tsdb' },
     l: { k: 'db', x: 720, y: 260, l: 'Log store', i: 'doc', sub: 'indexed / object storage', w: 190, t2: 'search' },
     t: { k: 'db', x: 720, y: 410, l: 'Trace store', i: 'route', sub: 'sampled spans', w: 180, t2: 'nosql' },
-    al: { x: 960, y: 110, l: 'Alerts', i: 'flag', sub: 'SLO burn', w: 140, t2: 'monitor' },
+    al: { x: 920, y: 110, l: 'Alerts', i: 'flag', sub: 'SLO burn', w: 140, t2: 'monitor' },
     note: { k: 'text', x: 420, y: 450, w: 420, l: 'NOTE', t: '—' },
   },
   steps: [

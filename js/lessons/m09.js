@@ -95,7 +95,7 @@ class PhiAccrual:
     n2: { x: 160, y: 380, l: 'Node 2', i: 'clock', sub: 'clock −40 ms', w: 170, t2: 'service' },
     store: { k: 'db', x: 520, y: 260, l: 'Storage', i: 'db', sub: 'LWW by timestamp', w: 190, t2: 'kv' },
     lock: { x: 860, y: 130, l: 'Lock service', i: 'lock', sub: 'leases + tokens', w: 180, t2: 'coord' },
-    note: { k: 'text', x: 860, y: 380, w: 300, l: 'NOTE', t: '—' },
+    note: { k: 'text', x: 840, y: 380, w: 300, l: 'NOTE', t: '—' },
   },
   steps: [
     { tag: 'SETUP', n: 'Two clocks', h: 'Every computer has two kinds of clock',

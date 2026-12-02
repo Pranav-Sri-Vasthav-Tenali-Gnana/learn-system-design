@@ -331,7 +331,7 @@ assignment = {p: f"node{p % 8}" for p in range(PARTITIONS)}       # rebalancing 
     n0: { x: 660, y: 120, l: 'Node 0', i: 'server', sub: 'p0 p3', w: 160, t2: 'kv' },
     n1: { x: 660, y: 260, l: 'Node 1', i: 'server', sub: 'p1 p4', w: 160, t2: 'kv' },
     n2: { x: 660, y: 400, l: 'Node 2', i: 'server', sub: 'p2 p5', w: 160, t2: 'kv' },
-    zk: { x: 920, y: 260, l: 'ZooKeeper / etcd', i: 'key', sub: 'partition → node map', w: 190, t2: 'coord' },
+    zk: { x: 895, y: 260, l: 'ZooKeeper / etcd', i: 'key', sub: 'partition → node map', w: 190, t2: 'coord' },
     note: { k: 'text', x: 340, y: 450, w: 380, l: 'NOTE', t: '—' },
   },
   steps: [
