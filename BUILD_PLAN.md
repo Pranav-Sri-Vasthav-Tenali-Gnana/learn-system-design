@@ -1,0 +1,60 @@
+# Build plan & resume notes: Fanout (system design course)
+
+Static site, no build step, no backend. Intended for GitHub Pages from `main` (root), behind the shared hub sign-in.
+Preview locally: `node tools/serve.mjs 5190` → http://localhost:5190/dev.html (dev.html = no sign-in gate, git-ignored).
+Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 …]` (question banks).
+
+## User requirements (2026-12-02)
+- “Build the same [as the REST course] for system design, full length, better than the original” — the original being the external site designed-to-scale.vercel.app (40 lessons, Practice, Design Lab, Cheatsheets).
+- Must have playgrounds, questions, and an **infinite design board with download**.
+- Use **Designing Data-Intensive Applications** and **Alex Xu’s System Design Interview (Vol. 1 & 2)** as references. Syllabus follows DDIA’s arc and covers every Xu design problem; text is original, books are cited per module/lesson (`r` on modules, optional `ref` on lessons). Never copy text from the books.
+- User chose “core first, then expand”: modules 01–03 complete now, others marked coming soon (`READY` in js/course.js).
+- Same family features as Dunder/Joinery: Test yourself with 45 questions per lesson (20 m / 12 o / 10 t / 3 c).
+
+## Architecture
+- `index.html` (gate) / `dev.html` (no gate, local only), `css/style.css` (shared engine styles), `css/board.css` (board, simulators, test additions).
+- `js/course.js`: 18 modules, 102 lessons, `READY` set. `js/lessons/mXX.js`: lesson content (same schema as learn-sql/learn-rest-api; see their BUILD_PLAN). Optional node field `t2` = Design Board type used by “Open on board”.
+- `js/app.js`: router (`#/<lesson>/<step>`, `#/playground/<tool>`, `#/board`, `#/cheatsheets/<mid|guide-*>`, `#/test/<lesson>`), lesson player, “Open on board” button, reading reference badge, coming-soon stubs.
+- `js/scene.js`: SVG lesson diagrams (exports `ICONS`, reused by the board).
+- `js/board.js` + `js/board-data.js`: Design Board. Data model per board: `{id, name, nodes[{id,type,x,y,w?,h?,label,sub,notes?,color?,props{qps,replicas,cap,hit}}], edges[{id,from,to,label,style:'sync'|'async'|'data',dir?,share?}], notes, view, challenge}`.
+  - Storage: `fanout:boards` (index + current), `fanout:board:<id>`, `fanout:clip`.
+  - `TYPES` (component catalogue: label, category, icon, shape, capacity/instance, flow behaviour, help). Flow behaviours: source (generates `qps`), split (LB/gateway divide evenly), cache (passes 1 − hit), pass (100% to each request edge unless `share`), sink/none. `data` edges carry no traffic.
+  - `review()` rules and score; `helpers()` for challenge checks (`has, count, link, reach, rep, noOverload`).
+  - Templates and challenges in board-data.js. **Every reference template must pass its own challenge with review ≥ 94** (verified 2026-12-02 in the browser; re-run after editing templates).
+  - Export: PNG via SVG → canvas (2×/4×), SVG, JSON (`app: 'fanout-board'`), Mermaid. Import validates and sanitises JSON.
+- `js/playground.js`: 8 simulators (estimator, lb, cache, ring, limiter, quorum, queue, tail). LB and queue sims are event-exact (consumers hand off at completion time, not at frame boundaries).
+- `js/test.js`: Test yourself. Kinds: `['m', q, opts, ans, why]`, `['o', q, opts, ans, why, calc, tol?]` (estimate; calc is a JS arithmetic string shown prettified as “10⁸ ÷ 86,400 = 1,157”), `['t', q, model]`, `['c', title, brief, rubric[], model]` (design task with “Sketch it on the Design Board”). Options shuffled per question with a stable seed.
+- `tools/checktests.mjs`: counts per lesson, answer ranges, duplicate options, and **recomputes every estimate**: calc must match the marked option within 25% (or `tol`), and no other option may also match. Values 90–100 are compared as 100 − x (availability nines).
+- `js/guides.js`: board and simulator guides.
+
+## Gotchas
+- Lesson text is in single-quoted JS strings: use ’ instead of raw apostrophes. Code tabs are template strings: escape backticks and `${`.
+- Git Bash heredocs collapse backslashes (`\b` became a backspace character once). Patch regex-containing JS with the Edit tool or a Python script file, never inline heredocs. Long inline Python with many quotes can also break the shell: write the script to the scratchpad and run it.
+- Leaving `#/board` saves the current board and resets the “current board” pointer; when injecting boards in tests, navigate away first, then write localStorage, then open `#/board`.
+- Lesson canvas is 1000×520; keep nodes inside (a quick node-overflow scan is in the 2026-12-02 session; text nodes ≤ x+w/2 ≤ 1000).
+
+## Status
+- [x] Engine, branding (Fanout, `fanout:` keys), gate copied from learn-sql (shared hub login)
+- [x] Design Board (infinite canvas, simulate, review, challenges, templates, export/import)
+- [x] 8 simulators
+- [x] Test yourself engine + checker
+- [x] m01 Foundations (6 lessons, 270 questions)
+- [x] m02 Scaling from Zero to Millions (6 lessons, 270 questions)
+- [x] m03 Caching & CDNs (6 lessons, 270 questions)
+- [ ] m04 Data Models & Encoding (DDIA 2, 4)
+- [ ] m05 Storage Engines & Indexes (DDIA 3)
+- [ ] m06 Replication (DDIA 5)
+- [ ] m07 Partitioning (DDIA 6, SDI1 5)
+- [ ] m08 Transactions (DDIA 7)
+- [ ] m09 Distributed Systems & Consensus (DDIA 8–9, SDI1 7)
+- [ ] m10 APIs, Messaging & Real Time
+- [ ] m11 Batch & Stream (DDIA 10–12)
+- [ ] m12 Reliability Patterns
+- [ ] m13 Operations & Architecture
+- [ ] m14–m17 Interview designs (all SDI Vol. 1 & 2 problems)
+- [ ] m18 Designing AI Systems
+- [ ] More simulators for later modules (replication lag, partitions/hot spots, Raft election, 2PC, LSM compaction, stream windows)
+- [ ] More board templates/challenges as interview modules land (KV store, crawler, video already exist as templates)
+- [ ] Git commit, GitHub repo, Pages, hub card (waiting for the user’s OK)
+
+When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/tests/mXX.js` (45 per lesson), add the id to `READY`, run both checkers, step through every lesson in the browser, then update this file.
