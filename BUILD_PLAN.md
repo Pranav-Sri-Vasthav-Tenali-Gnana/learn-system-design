@@ -48,7 +48,7 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - [x] m08 Transactions (DDIA 7)
 - [x] m09 Distributed Systems & Consensus (DDIA 8–9, SDI1 7)
 - [x] m10 APIs, Messaging & Real Time
-- [ ] m11 Batch & Stream (DDIA 10–12)
+- [x] m11 Batch & Stream (DDIA 10–12)
 - [ ] m12 Reliability Patterns
 - [ ] m13 Operations & Architecture
 - [ ] m14–m17 Interview designs (all SDI Vol. 1 & 2 problems)
