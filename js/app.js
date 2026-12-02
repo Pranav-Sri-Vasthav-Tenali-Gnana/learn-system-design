@@ -132,8 +132,10 @@ export function hl(src, title = '') {
 function renderStep(instantPrev = false) {
   const L = curL, i = curIdx, s = L.steps[i];
   const st = stateAt(L, i);
-  if (instantPrev && i > 0) scene.render(L.nodes, stateAt(L, i - 1), true);
-  requestAnimationFrame(() => scene.render(L.nodes, st));
+  const sc = scene;
+  if (instantPrev && i > 0) sc.render(L.nodes, stateAt(L, i - 1), true);
+  // Only render if this lesson's scene is still the active one (fast navigation can leave stale frames queued).
+  requestAnimationFrame(() => { if (sc === scene && curL === L) sc.render(L.nodes, st); });
   // metrics
   const mEl = $('#metrics'), old = mEl.dataset.vals ? JSON.parse(mEl.dataset.vals) : [];
   mEl.innerHTML = (L.met || []).map((lab, k) => {
@@ -184,8 +186,11 @@ function renderStub(L) {
     <p>${L.m.ls.map(([id, t]) => `<a class="btn" style="margin:3px" href="#/${id}/1">${esc(t)}</a>`).join('')}</p></div></div>`;
 }
 
+let navToken = 0;
 async function showLesson(id, step) {
+  const token = ++navToken;
   const L = await loadLesson(id);
+  if (token !== navToken) return;              // a newer navigation started while this lesson was loading
   if (!L) return showHome();
   renderSide(id);
   if (L.stub || !L.steps) return renderStub(L);
@@ -289,6 +294,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- router ---------- */
 function route() {
+  navToken++;                                   // invalidate any lesson still loading from a previous route
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const tab = ['playground', 'board', 'cheatsheets', 'test'].includes(parts[0]) ? parts[0] : 'learn';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
