@@ -59,3 +59,6 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - Note: `gh` CLI token on this machine is invalid; `git push` works via Git Credential Manager. The repo was created through the user’s Chrome (Claude in Chrome).
 
 When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/tests/mXX.js` (45 per lesson), add the id to `READY`, run both checkers, step through every lesson in the browser, then update this file.
+
+## External resources (Read & watch)
+`js/resources.js` holds 162 concepts (article + video each) from Jam with AI's “System Design for Engineers: All concepts in One Place” (credited on every card; URL stored without any tracking token). `LESSONS` maps concept → Fanout lesson ids; each lesson page shows a READ & WATCH card, and Cheatsheets → “Read & watch: 162 concepts” lists all 17 parts, the ⭐ essentials, follow-up questions and start-here videos. When adding lessons, extend `LESSONS` if a concept fits better.
