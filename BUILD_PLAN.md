@@ -62,3 +62,20 @@ When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/te
 
 ## External resources (Read & watch)
 `js/resources.js` holds 162 concepts (article + video each) from Jam with AI's “System Design for Engineers: All concepts in One Place” (credited on every card; URL stored without any tracking token). `LESSONS` maps concept → Fanout lesson ids; each lesson page shows a READ & WATCH card, and Cheatsheets → “Read & watch: 162 concepts” lists all 17 parts, the ⭐ essentials, follow-up questions and start-here videos. When adding lessons, extend `LESSONS` if a concept fits better.
+
+## Low-Level Design modules (m19–m22) — planned 2026-12-02
+Outline is in `js/course.js` (group 'Low-Level Design', 28 lessons; course total 130 lessons / 22 modules). Not in READY yet.
+- [ ] m19 LLD Foundations (7): lld-interview-framework, oop-principles, solid-principles, uml-modelling, creational-patterns, structural-patterns, behavioral-patterns
+- [ ] m20 Concurrency & Core Components (8): concurrency-primitives, producer-consumer, lld-thread-pool, lld-lru-cache, lld-rate-limiter, lld-kv-store, lld-logger, lld-pubsub
+- [ ] m21 LLD Classics I (6): lld-parking-lot, lld-elevator, lld-vending-machine, lld-library, lld-snake-ladder, lld-chess
+- [ ] m22 LLD Classics II (7): lld-splitwise, lld-movie-booking, lld-atm, lld-ride-sharing, lld-shopping-cart, lld-file-system, lld-notification-lld
+
+Conventions for LLD lessons:
+- Same schema and depth as other lessons (≥ 10 steps, 45 questions: 20 m / 12 o / 10 t / 3 c, checker rules unchanged).
+- Step tags: REQUIREMENTS · ENTITIES · RELATIONSHIPS · CLASS DIAGRAM · SEQUENCE · PATTERN · CONCURRENCY · CODE · EXTENSIONS · RECAP (foundation lessons may use CONCEPT/PROBLEM/SOLUTION/TRADE-OFF).
+- Diagram nodes = classes/interfaces: use `k: 'doc'` (or plain boxes) with `l` = class name, `sub` = key fields/methods (`«interface»` prefix for interfaces); flows show relationships (labels: 'has 1..*', 'implements', 'extends', 'uses', 'creates') and, in SEQUENCE steps, numbered calls.
+- Code: Python 3.11 with type hints, dataclasses, ABCs and enums; complete and runnable (≈ 60–150 lines in the lesson `code` block) with a small `if __name__ == "__main__":` demo; thread-safe where the lesson involves concurrency (threading.Lock/Condition, concurrent.futures). Mention the Java equivalent in prose where it differs (interfaces, synchronized, ConcurrentHashMap).
+- 'o' questions for LLD: complexity counts, state counts, lock/thread sizing, change-making/fare/split arithmetic, capacity of pools and caches.
+- Patterns are explained once in m19 and referenced afterwards; Dunder (Python course) Module 09 covers all 23 GoF patterns, so link to it rather than repeat Python-idiom detail.
+- Add every lesson to `js/resources.js` LESSONS where an existing concept fits (e.g. #6 monolith vs microservices, #22, #37 locks, #53 scheduler); optionally add new curated LLD links in a separate list.
+- Optional enhancement: a 'class' node kind in scene.js/board.js (UML compartments: name / fields / methods) so diagrams render as true class boxes and export from the Design Board.

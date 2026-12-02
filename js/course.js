@@ -128,6 +128,39 @@ export const MODULES = [
     ['design-vector-search', 'Design Vector Search', 'ANN indexes (HNSW, IVF), sharding, filters and recall.'],
     ['design-feature-store', 'Design a Feature Store & ML Pipeline', 'Online/offline consistency, training-serving skew.'],
     ['design-llm-gateway', 'Design an LLM Gateway', 'Routing, semantic caching, rate limits, cost and fallbacks.'] ] },
+
+  { g: 'Low-Level Design', id: 'm19', t: 'LLD Foundations', c: '#f97316', lv: 'Intermediate', r: 'GoF “Design Patterns” · Martin “Clean Architecture” (SOLID) · Fowler “UML Distilled”', d: 'Object modelling, SOLID, UML and the design patterns that LLD rounds test.', ls: [
+    ['lld-interview-framework', 'The LLD Interview Framework', 'Requirements → entities → relationships → interfaces → code → extensions.'],
+    ['oop-principles', 'OOP Principles & Composition', 'Encapsulation, abstraction, polymorphism, composition over inheritance.'],
+    ['solid-principles', 'SOLID in Practice', 'Each principle with a violation, a refactor and when to bend it.'],
+    ['uml-modelling', 'UML: Class & Sequence Diagrams', 'Associations, aggregation, composition, multiplicity and message flows.'],
+    ['creational-patterns', 'Creational Patterns', 'Factory, abstract factory, builder, singleton, prototype.'],
+    ['structural-patterns', 'Structural Patterns', 'Adapter, decorator, facade, proxy, composite, bridge, flyweight.'],
+    ['behavioral-patterns', 'Behavioural Patterns', 'Strategy, observer, state, command, chain of responsibility, template, iterator, visitor.'] ] },
+  { g: 'Low-Level Design', id: 'm20', t: 'Concurrency & Core Components', c: '#fb923c', lv: 'Advanced', r: 'Goetz “Java Concurrency in Practice” · DDIA ch.7 (concurrency) · Python threading/asyncio docs', d: 'Thread-safe building blocks and the machine-coding classics built from them.', ls: [
+    ['concurrency-primitives', 'Concurrency Primitives', 'Threads, locks, semaphores, conditions, atomics, deadlock and livelock.'],
+    ['producer-consumer', 'Producer–Consumer & Blocking Queues', 'Bounded buffers, condition variables and backpressure in code.'],
+    ['lld-thread-pool', 'Design a Thread Pool & Task Scheduler', 'Worker pools, futures, delayed and periodic tasks.'],
+    ['lld-lru-cache', 'Design a Thread-Safe LRU/LFU Cache', 'Hash map + linked list, eviction strategies, lock striping.'],
+    ['lld-rate-limiter', 'Design a Rate Limiter Library', 'Pluggable algorithms behind one interface, thread-safe buckets.'],
+    ['lld-kv-store', 'Design an In-Memory KV Store with TTL', 'Expiry, transactions, snapshots and persistence.'],
+    ['lld-logger', 'Design a Logging Framework', 'Levels, appenders, formatters, async logging, chain of responsibility.'],
+    ['lld-pubsub', 'Design an In-Memory Pub/Sub', 'Topics, subscribers, offsets, delivery and back-pressure.'] ] },
+  { g: 'Low-Level Design', id: 'm21', t: 'LLD Classics I', c: '#fdba74', lv: 'Interview', r: 'Common machine-coding rounds · GoF patterns applied', d: 'The object-oriented designs interviewers ask most, with full runnable code.', ls: [
+    ['lld-parking-lot', 'Design a Parking Lot', 'Spots, vehicles, tickets, pricing strategies and concurrency at entry gates.'],
+    ['lld-elevator', 'Design an Elevator System', 'State machines, scheduling algorithms and multiple cars.'],
+    ['lld-vending-machine', 'Design a Vending Machine', 'State pattern, inventory, payments and change-making.'],
+    ['lld-library', 'Design a Library Management System', 'Catalogue, members, loans, reservations and fines.'],
+    ['lld-snake-ladder', 'Design Snake & Ladder / Tic-Tac-Toe', 'Game loop, board model, players and extensible rules.'],
+    ['lld-chess', 'Design a Chess Game', 'Pieces, move validation, polymorphism and game state.'] ] },
+  { g: 'Low-Level Design', id: 'm22', t: 'LLD Classics II', c: '#fed7aa', lv: 'Interview', r: 'Common machine-coding rounds · patterns + concurrency combined', d: 'Larger domain models: money, bookings, matching and workflows.', ls: [
+    ['lld-splitwise', 'Design Splitwise', 'Expenses, split strategies, balances and debt simplification.'],
+    ['lld-movie-booking', 'Design BookMyShow (Movie Booking)', 'Shows, seat locking, concurrency and payments.'],
+    ['lld-atm', 'Design an ATM', 'State machine, cash dispensing chain, transactions and failures.'],
+    ['lld-ride-sharing', 'Design a Ride-Sharing App (LLD)', 'Riders, drivers, matching strategies, trip lifecycle and pricing.'],
+    ['lld-shopping-cart', 'Design an Online Shopping Cart', 'Catalogue, cart, discounts (decorator/strategy), orders and checkout.'],
+    ['lld-file-system', 'Design an In-Memory File System', 'Composite tree, paths, permissions and search.'],
+    ['lld-notification-lld', 'Design a Notification Service (LLD)', 'Channels, templates, observer/strategy, retries and preferences.'] ] },
 ];
 
 // Modules whose lessons and question banks are written. Others show as "coming soon".
