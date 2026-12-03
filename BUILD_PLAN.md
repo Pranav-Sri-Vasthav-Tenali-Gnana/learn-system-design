@@ -31,6 +31,7 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - Lesson text is in single-quoted JS strings: use ’ instead of raw apostrophes. Code tabs are template strings: escape backticks and `${`.
 - Git Bash heredocs collapse backslashes (`\b` became a backspace character once). Patch regex-containing JS with the Edit tool or a Python script file, never inline heredocs. Long inline Python with many quotes can also break the shell: write the script to the scratchpad and run it.
 - Leaving `#/board` saves the current board and resets the “current board” pointer; when injecting boards in tests, navigate away first, then write localStorage, then open `#/board`.
+- In lesson text, write UML multiplicities with ∗ (U+2217), not *: md() treats * as italics/bold markers (`**has 0..***` broke rendering).
 - Lesson canvas is 1000×520; keep nodes inside (a quick node-overflow scan is in the 2026-12-02 session; text nodes ≤ x+w/2 ≤ 1000).
 
 ## Status
@@ -67,7 +68,7 @@ When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/te
 Outline is in `js/course.js` (group 'Low-Level Design', 28 lessons; course total 130 lessons / 22 modules). Not in READY yet.
 - [x] m19 LLD Foundations (7, live 2026-12-03): lld-interview-framework, oop-principles, solid-principles, uml-modelling, creational-patterns, structural-patterns, behavioral-patterns
 - [x] m20 Concurrency & Core Components (8, live 2026-12-03): concurrency-primitives, producer-consumer, lld-thread-pool, lld-lru-cache, lld-rate-limiter, lld-kv-store, lld-logger, lld-pubsub
-- [ ] m21 LLD Classics I (6): lld-parking-lot, lld-elevator, lld-vending-machine, lld-library, lld-snake-ladder, lld-chess
+- [x] m21 LLD Classics I (6, live 2026-12-03): lld-parking-lot, lld-elevator, lld-vending-machine, lld-library, lld-snake-ladder, lld-chess
 - [ ] m22 LLD Classics II (7): lld-splitwise, lld-movie-booking, lld-atm, lld-ride-sharing, lld-shopping-cart, lld-file-system, lld-notification-lld
 
 Conventions for LLD lessons:
