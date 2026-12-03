@@ -65,11 +65,11 @@ When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/te
 `js/resources.js` holds 162 concepts (article + video each) from Jam with AI's “System Design for Engineers: All concepts in One Place” (credited on every card; URL stored without any tracking token). `LESSONS` maps concept → Fanout lesson ids; each lesson page shows a READ & WATCH card, and Cheatsheets → “Read & watch: 162 concepts” lists all 17 parts, the ⭐ essentials, follow-up questions and start-here videos. When adding lessons, extend `LESSONS` if a concept fits better.
 
 ## Low-Level Design modules (m19–m22) — planned 2026-12-02
-Outline is in `js/course.js` (group 'Low-Level Design', 28 lessons; course total 130 lessons / 22 modules). Not in READY yet.
+All 28 lessons written and in READY (2026-12-03); course total 130 lessons / 22 modules, 5,850 questions.
 - [x] m19 LLD Foundations (7, live 2026-12-03): lld-interview-framework, oop-principles, solid-principles, uml-modelling, creational-patterns, structural-patterns, behavioral-patterns
 - [x] m20 Concurrency & Core Components (8, live 2026-12-03): concurrency-primitives, producer-consumer, lld-thread-pool, lld-lru-cache, lld-rate-limiter, lld-kv-store, lld-logger, lld-pubsub
 - [x] m21 LLD Classics I (6, live 2026-12-03): lld-parking-lot, lld-elevator, lld-vending-machine, lld-library, lld-snake-ladder, lld-chess
-- [ ] m22 LLD Classics II (7): lld-splitwise, lld-movie-booking, lld-atm, lld-ride-sharing, lld-shopping-cart, lld-file-system, lld-notification-lld
+- [x] m22 LLD Classics II (7, live 2026-12-03): lld-splitwise, lld-movie-booking, lld-atm, lld-ride-sharing, lld-shopping-cart, lld-file-system, lld-notification-lld
 
 Conventions for LLD lessons:
 - Same schema and depth as other lessons (≥ 10 steps, 45 questions: 20 m / 12 o / 10 t / 3 c, checker rules unchanged).
