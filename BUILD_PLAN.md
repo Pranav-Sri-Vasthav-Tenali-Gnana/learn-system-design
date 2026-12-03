@@ -66,7 +66,7 @@ When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/te
 ## Low-Level Design modules (m19–m22) — planned 2026-12-02
 Outline is in `js/course.js` (group 'Low-Level Design', 28 lessons; course total 130 lessons / 22 modules). Not in READY yet.
 - [x] m19 LLD Foundations (7, live 2026-12-03): lld-interview-framework, oop-principles, solid-principles, uml-modelling, creational-patterns, structural-patterns, behavioral-patterns
-- [ ] m20 Concurrency & Core Components (8): concurrency-primitives, producer-consumer, lld-thread-pool, lld-lru-cache, lld-rate-limiter, lld-kv-store, lld-logger, lld-pubsub
+- [x] m20 Concurrency & Core Components (8, live 2026-12-03): concurrency-primitives, producer-consumer, lld-thread-pool, lld-lru-cache, lld-rate-limiter, lld-kv-store, lld-logger, lld-pubsub
 - [ ] m21 LLD Classics I (6): lld-parking-lot, lld-elevator, lld-vending-machine, lld-library, lld-snake-ladder, lld-chess
 - [ ] m22 LLD Classics II (7): lld-splitwise, lld-movie-booking, lld-atm, lld-ride-sharing, lld-shopping-cart, lld-file-system, lld-notification-lld
 
