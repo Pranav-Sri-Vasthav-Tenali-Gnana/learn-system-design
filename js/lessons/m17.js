@@ -103,7 +103,15 @@ class Aggregator:
         for start in sorted(self.open):
             if start + WINDOW + WATERMARK <= self.max_event_ts:
                 out.append((start, dict(self.open.pop(start))))   # emit with the consumer offset, atomically
-        return out` },
+        return out
+
+agg = Aggregator()
+events = [("c1", "ad7", 5), ("c2", "ad7", 30), ("c2", "ad7", 31), ("c3", "ad9", 59),
+          ("c4", "ad7", 62), ("c5", "ad9", 50), ("c6", "ad7", 80), ("c7", "ad9", 20)]
+for cid, ad, ts in events:
+    r = agg.on_click(cid, ad, ts)
+    if r: print(f"t={ts}: {r}")       # window [0,60) closes once event time passes 75
+print("count-min estimate ad7:", agg.cms.estimate("ad7"))` },
   quiz: [
     ['Why aggregate by event time instead of processing time?', ['It is faster', 'Backlogs would otherwise put clicks in the wrong minute', 'Kafka requires it', 'It removes duplicates'], 1, 'Billing periods depend on when the click happened.'],
     ['What does a count-min sketch guarantee?', ['Exact counts', 'It never underestimates a key’s count', 'It counts distinct users', 'It sorts keys'], 1, 'Collisions only add.'],
@@ -392,7 +400,7 @@ print({k: len(v) for k, v in folders.items()}, sorted(index[("ana@fanout.mail", 
       c: ['key', 'Immutable blobs + small transactional metadata + erasure coding = cheap durable storage at scale.'],
       o: { note: { t: 'Concept links: replication, erasure coding, blob storage (Read & watch below).' } } },
   ],
-  code: { title: 'PYTHON · APPEND-ONLY DATA FILE + XOR PARITY (TOY ERASURE CODE)', src: `import hashlib, os, uuid
+  code: { title: 'PYTHON · APPEND-ONLY DATA FILE + XOR PARITY (TOY ERASURE CODE)', src: `import hashlib, os, tempfile, uuid
 
 class DataNode:
     """Packs objects into one append-only file; index maps id -> (offset, size, checksum)."""
@@ -423,7 +431,7 @@ def rebuild(chunks: list[bytes | None], parity: bytes) -> list[bytes]:
     chunks[missing] = xor_parity([c for c in chunks if c is not None] + [parity])
     return chunks
 
-node = DataNode("/tmp/f0042.data")
+node = DataNode(os.path.join(tempfile.gettempdir(), "f0042.data"))
 oid = node.put(b"hello object storage")
 print(oid[:8], node.get(oid))
 parts = [b"AAAA", b"BBBB", b"CCCC"]

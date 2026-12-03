@@ -52,7 +52,7 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - [x] m12 Reliability Patterns
 - [x] m13 Operations & Architecture
 - [x] m14–m17 Interview designs (all SDI Vol. 1 & 2 problems; m17 money/data/scale done 2026-12-03)
-- [ ] m18 Designing AI Systems
+- [x] m18 Designing AI Systems (2026-12-03: LLM serving, RAG, vector search, feature store, LLM gateway; 12 steps each, runnable Python)
 - [ ] More simulators for later modules (replication lag, partitions/hot spots, Raft election, 2PC, LSM compaction, stream windows)
 - [ ] More board templates/challenges as interview modules land (KV store, crawler, video already exist as templates)
 - [x] Published 2026-12-02: https://github.com/Pranav-Sri-Vasthav-Tenali-Gnana/learn-system-design → https://pranav-sri-vasthav-tenali-gnana.github.io/learn-system-design/ (Pages from main /). Hub card ‘sys’ now points here (replaced the external designed-to-scale link); update lessons/modules counts on the hub card as modules land.
