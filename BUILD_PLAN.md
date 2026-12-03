@@ -51,7 +51,7 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - [x] m11 Batch & Stream (DDIA 10–12)
 - [x] m12 Reliability Patterns
 - [x] m13 Operations & Architecture
-- [ ] m14–m17 Interview designs (all SDI Vol. 1 & 2 problems)
+- [x] m14–m17 Interview designs (all SDI Vol. 1 & 2 problems; m17 money/data/scale done 2026-12-03)
 - [ ] m18 Designing AI Systems
 - [ ] More simulators for later modules (replication lag, partitions/hot spots, Raft election, 2PC, LSM compaction, stream windows)
 - [ ] More board templates/challenges as interview modules land (KV store, crawler, video already exist as templates)
