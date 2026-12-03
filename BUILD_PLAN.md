@@ -65,7 +65,7 @@ When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/te
 
 ## Low-Level Design modules (m19–m22) — planned 2026-12-02
 Outline is in `js/course.js` (group 'Low-Level Design', 28 lessons; course total 130 lessons / 22 modules). Not in READY yet.
-- [ ] m19 LLD Foundations (7): lld-interview-framework, oop-principles, solid-principles, uml-modelling, creational-patterns, structural-patterns, behavioral-patterns
+- [x] m19 LLD Foundations (7, live 2026-12-03): lld-interview-framework, oop-principles, solid-principles, uml-modelling, creational-patterns, structural-patterns, behavioral-patterns
 - [ ] m20 Concurrency & Core Components (8): concurrency-primitives, producer-consumer, lld-thread-pool, lld-lru-cache, lld-rate-limiter, lld-kv-store, lld-logger, lld-pubsub
 - [ ] m21 LLD Classics I (6): lld-parking-lot, lld-elevator, lld-vending-machine, lld-library, lld-snake-ladder, lld-chess
 - [ ] m22 LLD Classics II (7): lld-splitwise, lld-movie-booking, lld-atm, lld-ride-sharing, lld-shopping-cart, lld-file-system, lld-notification-lld
@@ -78,4 +78,5 @@ Conventions for LLD lessons:
 - 'o' questions for LLD: complexity counts, state counts, lock/thread sizing, change-making/fare/split arithmetic, capacity of pools and caches.
 - Patterns are explained once in m19 and referenced afterwards; Dunder (Python course) Module 09 covers all 23 GoF patterns, so link to it rather than repeat Python-idiom detail.
 - Add every lesson to `js/resources.js` LESSONS where an existing concept fits (e.g. #6 monolith vs microservices, #22, #37 locks, #53 scheduler); optionally add new curated LLD links in a separate list.
-- Optional enhancement: a 'class' node kind in scene.js/board.js (UML compartments: name / fields / methods) so diagrams render as true class boxes and export from the Design Board.
+- DONE 2026-12-03: `k: 'class'` node kind in scene.js (fields `l`, `sub` = «stereotype» when it starts with «, `fs` = fields[], `ms` = methods[]; height is computed) and a `class` board type (category Code; `fields`/`methods` newline strings, editable in the inspector, kept by JSON import; Open on board converts lesson class nodes).
+- Lesson text supports `[label](https://…)` links (md() in app.js) — used for Dunder Module 09 links (`https://pranav-sri-vasthav-tenali-gnana.github.io/learn-python/#/dp-<pattern>/1`).

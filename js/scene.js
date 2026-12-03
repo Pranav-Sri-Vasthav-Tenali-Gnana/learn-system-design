@@ -61,12 +61,16 @@ function wrap(s, max) {
   return out;
 }
 
+// UML class boxes: l = name, sub = stereotype («interface», «abstract», «enum») or plain subtitle, fs = fields, ms = methods
+function classStereo(n) { return /^«/.test(n.sub || '') ? n.sub : ''; }
+
 function size(n) {
   switch (n.k) {
     case 'user': return [n.w || 130, n.h || 70];
     case 'chips': return [n.w || 420, n.h || chipsLayout(n).h];
     case 'text': { const w = n.w || 260; return [w, n.h || wrap(n.t || '', Math.floor((w - 22) / 6.9)).length * 16 + 22]; }
     case 'plot': return [n.w || 260, n.h || 200];
+    case 'class': { const st = classStereo(n); return [n.w || 200, n.h || 30 + (st ? 13 : 0) + Math.max(1, (n.fs || []).length) * 14 + Math.max(1, (n.ms || []).length) * 14 + 18]; }
     default: return [n.w || 150, n.h || 62];
   }
 }
@@ -168,6 +172,7 @@ export class Scene {
     if (d.k === 'chips') return this.drawChips(g, d, w, h);
     if (d.k === 'text') return this.drawText(g, d, w, h);
     if (d.k === 'plot') return this.drawPlot(g, d, w, h);
+    if (d.k === 'class') return this.drawClass(g, d, w, h);
     if (d.k === 'user') {
       const n = d.n || 3;
       for (let i = 0; i < n; i++) {
@@ -217,6 +222,27 @@ export class Scene {
       el('rect', { x: -pw / 2, y: py - 11, width: pw, height: 22, rx: 11, class: 'pill' }, g);
       txt(g, 0, py + 4, d.p, 'pill-t');
     }
+    if (d.badge) {
+      const bw = d.badge.length * 6.6 + 14;
+      el('rect', { x: w / 2 - bw + 6, y: y0 - 9, width: bw, height: 18, rx: 9, fill: d.s === 'bad' ? 'var(--bad)' : 'var(--acc)' }, g);
+      const t = txt(g, w / 2 - bw / 2 + 6, y0 + 4, d.badge, 'pill-t'); t.style.fill = '#06131a'; t.style.fontWeight = 700;
+    }
+  }
+
+  drawClass(g, d, w, h) {
+    const x0 = -w / 2, y0 = -h / 2, st = classStereo(d), fs = d.fs || [], ms = d.ms || [];
+    el('rect', { x: x0 + 4, y: y0 + 6, width: w, height: h, rx: 6, fill: 'rgba(0,0,0,.18)' }, g);
+    el('rect', { x: x0, y: y0, width: w, height: h, rx: 6, class: 'n-box' }, g);
+    el('rect', { x: x0 + 1, y: y0 + 1, width: w - 2, height: 4, rx: 2, class: 'n-top' }, g);
+    let y = y0 + 18;
+    if (st) { const t = txt(g, 0, y, st, 'n-sub'); t.style.fontStyle = 'italic'; y += 13; }
+    const nm = txt(g, 0, y, d.l || 'Class', 'n-label'); if (/interface|abstract/.test(st)) nm.style.fontStyle = 'italic';
+    y += 9;
+    const line = yy => el('line', { x1: x0, y1: yy, x2: x0 + w, y2: yy, stroke: 'var(--line2)', 'stroke-width': 1 }, g);
+    line(y); y += 14;
+    (fs.length ? fs : ['']).forEach(f => { txt(g, x0 + 9, y, f, 'n-sub', 'start'); y += 14; });
+    line(y - 9); y += 4;
+    (ms.length ? ms : ['']).forEach(m => { txt(g, x0 + 9, y, m, 'n-sub', 'start'); y += 14; });
     if (d.badge) {
       const bw = d.badge.length * 6.6 + 14;
       el('rect', { x: w / 2 - bw + 6, y: y0 - 9, width: bw, height: 18, rx: 9, fill: d.s === 'bad' ? 'var(--bad)' : 'var(--acc)' }, g);

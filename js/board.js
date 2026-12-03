@@ -27,7 +27,7 @@ const ICONS = {
   text: 'M5 5h14M12 5v14M9 19h6',
 };
 
-export const CATS = { Clients: '#a78bfa', Edge: '#60a5fa', Compute: '#2dd4bf', Data: '#fbbf24', Messaging: '#f472b6', Platform: '#94a3b8', AI: '#818cf8', Annotate: '#9ca3af' };
+export const CATS = { Clients: '#a78bfa', Edge: '#60a5fa', Compute: '#2dd4bf', Data: '#fbbf24', Messaging: '#f472b6', Platform: '#94a3b8', AI: '#818cf8', Code: '#f97316', Annotate: '#9ca3af' };
 // type: [label, category, icon, shape, capacity per instance (req/s, 0 = not modelled), flow behaviour, help]
 export const TYPES = {
   users: ['Users', 'Clients', 'user', 'users', 0, 'source', 'Where traffic starts. Set the peak requests per second it generates.'],
@@ -64,11 +64,12 @@ export const TYPES = {
   notify: ['Push / email / SMS', 'Platform', 'mail', 'box', 5000, 'pass', 'Delivery to user devices through providers.'],
   llm: ['LLM inference (GPU)', 'AI', 'llm', 'box', 20, 'pass', 'GPU servers running a model. Low requests/s per replica; batching raises it.'],
   embed: ['Embedding model', 'AI', 'brain', 'box', 500, 'pass', 'Turns text into vectors for retrieval.'],
+  class: ['Class (UML)', 'Code', 'code', 'class', 0, 'none', 'A UML class box for low-level design: name, a stereotype in the subtitle («interface», «abstract», «enum»), then fields and methods one per line.'],
   zone: ['Zone / region', 'Annotate', 'frame', 'zone', 0, 'none', 'A frame to group components: region, VPC, data centre, team boundary. Dragging it moves what is inside.'],
   note: ['Sticky note', 'Annotate', 'note', 'note', 0, 'none', 'Requirements, estimates, assumptions, open questions.'],
   text: ['Text', 'Annotate', 'text', 'text', 0, 'none', 'A free text label.'],
 };
-const SHAPE = { box: [160, 60], cyl: [160, 74], queue: [170, 58], users: [140, 80], zone: [440, 280], note: [200, 120], text: [200, 40] };
+const SHAPE = { class: [210, 120], box: [160, 60], cyl: [160, 74], queue: [170, 58], users: [140, 80], zone: [440, 280], note: [200, 120], text: [200, 40] };
 const SWATCH = ['', '#2dd4bf', '#60a5fa', '#a78bfa', '#f472b6', '#fbbf24', '#4ade80', '#f87171', '#94a3b8'];
 
 /* ---------------- storage ---------------- */
@@ -97,10 +98,11 @@ export function boardFromLesson(L, st) {
     if (!shown.has(id)) continue;
     const d = { ...d0, ...(st.n?.[id] || {}) };
     if (d.k === 'plot') continue;
-    let type = d.k === 'db' ? 'sql' : d.k === 'user' ? 'users' : d.k === 'text' ? 'note' : d.k === 'chips' ? 'note' : d.k === 'doc' ? 'obj' : (ICON2TYPE[d.i] || 'service');
+    let type = d.k === 'class' ? 'class' : d.k === 'db' ? 'sql' : d.k === 'user' ? 'users' : d.k === 'text' ? 'note' : d.k === 'chips' ? 'note' : d.k === 'doc' ? 'obj' : (ICON2TYPE[d.i] || 'service');
     if (d.t2) type = d.t2;
     const label = d.k === 'text' ? (d.t || d.l || '') : d.k === 'chips' ? `${d.l ? d.l + ': ' : ''}${(d.c || []).join(', ')}` : String(d.l || '').replace(/\n/g, ' ');
-    nodes.push({ id, type, x: Math.round(d.x * 1.35), y: Math.round(d.y * 1.35), label, sub: d.k === 'text' ? '' : (d.sub || ''), props: d.k === 'user' ? { qps: 1000 } : {} });
+    const extra = d.k === 'class' ? { fields: (d.fs || []).join('\n'), methods: (d.ms || []).join('\n') } : {};
+    nodes.push({ id, type, x: Math.round(d.x * 1.35), y: Math.round(d.y * 1.35), label, sub: d.k === 'text' ? '' : (d.sub || ''), ...extra, props: d.k === 'user' ? { qps: 1000 } : {} });
   }
   const ids = new Set(nodes.map(n => n.id));
   const edges = (st.f || []).filter(([a, b]) => ids.has(a) && ids.has(b)).map(([a, b, kind, label], i) => ({ id: `e${i}_${a}_${b}`, from: a, to: b, label: label || '', style: kind === 'acc2' ? 'async' : kind === 'dim' ? 'data' : 'sync' }));
@@ -119,7 +121,9 @@ function readPal() {
 const node = id => B.nodes.find(n => n.id === id);
 const edge = id => B.edges.find(e => e.id === id);
 const T = n => TYPES[n.type] || TYPES.service;
-const dims = n => { const d = SHAPE[T(n)[3]]; return [n.w || d[0], n.h || d[1]]; };
+const lines = s => String(s || '').split('\n').filter(x => x.trim() !== '');
+const classH = n => 34 + (/^«/.test(n.sub || '') ? 14 : 0) + Math.max(1, lines(n.fields).length) * 15 + Math.max(1, lines(n.methods).length) * 15 + 18;
+const dims = n => { const d = SHAPE[T(n)[3]]; return [n.w || d[0], n.h || (T(n)[3] === 'class' ? classH(n) : d[1])]; };
 const colOf = n => n.color || CATS[T(n)[1]];
 const capOf = n => { const c = n.props?.cap !== undefined && n.props.cap !== '' ? +n.props.cap : T(n)[4]; return c > 0 ? c * Math.max(1, +(n.props?.replicas || 1)) : 0; };
 const snap = v => snapOn ? Math.round(v / 10) * 10 : v;
@@ -180,7 +184,7 @@ function simulate() {
 
 /* ---------------- review ---------------- */
 const DATA = ['sql', 'nosql', 'kv', 'vector', 'warehouse', 'search', 'tsdb'];
-const NOSPOF = new Set(['users', 'client', 'mobile', 'iot', 'extapi', 'dns', 'cdn', 'obj', 'monitor', 'cron', 'zone', 'note', 'text', 'notify']);
+const NOSPOF = new Set(['class', 'users', 'client', 'mobile', 'iot', 'extapi', 'dns', 'cdn', 'obj', 'monitor', 'cron', 'zone', 'note', 'text', 'notify']);
 function review() {
   const S = SIM || simulate(), F = [], add = (lvl, msg, ids = []) => F.push({ lvl, msg, ids });
   const real = B.nodes.filter(n => T(n)[1] !== 'Annotate');
@@ -333,6 +337,19 @@ function drawNode(p, n, exporting) {
     if (on) mk('rect', { x: x0, y: y0, width: w, height: h, rx: 6, fill: 'none', stroke: P.acc, 'stroke-dasharray': '4 4' }, g);
     else mk('rect', { x: x0, y: y0, width: w, height: h, fill: 'transparent' }, g);
     lines.forEach((ln, i) => tx(g, n.x, n.y + 6 - (lines.length - 1) * 10 + i * 20, ln, { 'text-anchor': 'middle', 'font-size': n.props?.size || 17, 'font-weight': 700, fill: n.color || P.text }));
+  } else if (shape === 'class') {
+    const st = /^«/.test(n.sub || '') ? n.sub : '';
+    mk('rect', { x: x0 + 3, y: y0 + 5, width: w, height: h, rx: 6, fill: 'rgba(0,0,0,.14)' }, g);
+    mk('rect', { x: x0, y: y0, width: w, height: h, rx: 6, fill: P.node, stroke, 'stroke-width': sw }, g);
+    mk('rect', { x: x0 + 1, y: y0 + 1, width: w - 2, height: 4, rx: 2, fill: col }, g);
+    let yy = y0 + 20;
+    if (st) { tx(g, n.x, yy, st, { 'text-anchor': 'middle', 'font-size': 10.5, 'font-style': 'italic', fill: P.muted }); yy += 14; }
+    tx(g, n.x, yy, n.label || 'Class', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, 'font-style': /interface|abstract/.test(st) ? 'italic' : null, fill: P.text });
+    yy += 10; mk('line', { x1: x0, y1: yy, x2: x0 + w, y2: yy, stroke: P.line2 }, g); yy += 15;
+    const fl = lines(n.fields), ml = lines(n.methods), mono = { 'font-size': 11, 'font-family': 'ui-monospace, Menlo, Consolas, monospace', fill: P.muted };
+    (fl.length ? fl : ['']).forEach(f => { tx(g, x0 + 10, yy, f, mono); yy += 15; });
+    mk('line', { x1: x0, y1: yy - 10, x2: x0 + w, y2: yy - 10, stroke: P.line2 }, g); yy += 4;
+    (ml.length ? ml : ['']).forEach(m => { tx(g, x0 + 10, yy, m, { ...mono, fill: P.text }); yy += 15; });
   } else if (shape === 'users') {
     if (on || warnHl) mk('rect', { x: x0, y: y0, width: w, height: h, rx: 12, fill: 'none', stroke, 'stroke-width': sw, 'stroke-dasharray': '4 4' }, g);
     else mk('rect', { x: x0, y: y0, width: w, height: h, fill: 'transparent' }, g);
@@ -557,7 +574,7 @@ function importJSON(file) {
     try {
       const o = JSON.parse(r.result);
       if (!Array.isArray(o.nodes) || !Array.isArray(o.edges)) throw new Error('not a board');
-      const nodes = o.nodes.filter(n => n && typeof n.id === 'string' && TYPES[n.type] && isFinite(n.x) && isFinite(n.y)).map(n => ({ id: n.id, type: n.type, x: +n.x, y: +n.y, w: n.w ? +n.w : undefined, h: n.h ? +n.h : undefined, label: String(n.label ?? ''), sub: String(n.sub ?? ''), notes: String(n.notes ?? ''), color: typeof n.color === 'string' && /^#[0-9a-f]{3,8}$/i.test(n.color) ? n.color : undefined, props: typeof n.props === 'object' && n.props ? Object.fromEntries(Object.entries(n.props).filter(([, v]) => typeof v === 'number' || typeof v === 'string').map(([k, v]) => [k, v])) : {} }));
+      const nodes = o.nodes.filter(n => n && typeof n.id === 'string' && TYPES[n.type] && isFinite(n.x) && isFinite(n.y)).map(n => ({ id: n.id, type: n.type, x: +n.x, y: +n.y, w: n.w ? +n.w : undefined, h: n.h ? +n.h : undefined, label: String(n.label ?? ''), sub: String(n.sub ?? ''), notes: String(n.notes ?? ''), fields: n.fields !== undefined ? String(n.fields) : undefined, methods: n.methods !== undefined ? String(n.methods) : undefined, color: typeof n.color === 'string' && /^#[0-9a-f]{3,8}$/i.test(n.color) ? n.color : undefined, props: typeof n.props === 'object' && n.props ? Object.fromEntries(Object.entries(n.props).filter(([, v]) => typeof v === 'number' || typeof v === 'string').map(([k, v]) => [k, v])) : {} }));
       const ids = new Set(nodes.map(n => n.id));
       const edges = o.edges.filter(e => e && ids.has(e.from) && ids.has(e.to)).map(e => ({ id: String(e.id || uid('e')), from: e.from, to: e.to, label: String(e.label ?? ''), style: ['sync', 'async', 'data'].includes(e.style) ? e.style : 'sync', dir: ['both', 'none'].includes(e.dir) ? e.dir : undefined, share: e.share !== undefined && e.share !== '' ? +e.share : undefined }));
       const b = makeBoard(String(o.name || file.name.replace(/\.json$/i, '')).slice(0, 80) + ' (imported)', { nodes, edges, notes: String(o.notes || '') });
@@ -609,8 +626,9 @@ function sideNode(n) {
     ${field(n.type === 'note' ? 'Text' : 'Label', n.type === 'note' || n.type === 'text' ? `<textarea data-n="label" rows="4">${esc(n.label)}</textarea>` : `<input data-n="label" value="${esc(n.label)}">`)}
     ${cat === 'Annotate' ? '' : field('Subtitle', `<input data-n="sub" value="${esc(n.sub || '')}" placeholder="e.g. Redis cluster, stateless">`)}
     ${field('Type', `<select data-n="type">${opts}</select>`)}
+    ${n.type === 'class' ? field('Fields (one per line)', `<textarea data-n="fields" rows="4" placeholder="- id: int&#10;- spots: list[Spot]">${esc(n.fields || '')}</textarea>`) + field('Methods (one per line)', `<textarea data-n="methods" rows="4" placeholder="+ park(v): Ticket&#10;+ leave(t): Money">${esc(n.methods || '')}</textarea>`, 'Put «interface», «abstract» or «enum» in the subtitle for a stereotype.') : ''}
     ${beh === 'source' ? field('Traffic generated (requests/s, peak)', `<input type="number" min="0" data-p="qps" value="${n.props?.qps ?? 1000}">`, 'Used by Simulate traffic and the capacity checks.') : ''}
-    ${cat !== 'Annotate' && beh !== 'source' && !['dns', 'monitor'].includes(n.type) ? `<div class="bd-row">${field('Replicas', `<input type="number" min="1" max="9999" data-p="replicas" value="${n.props?.replicas || 1}">`)}${t[4] ? field('Capacity / instance (req/s)', `<input type="number" min="1" data-p="cap" value="${n.props?.cap ?? ''}" placeholder="${t[4]}">`) : ''}</div>` : ''}
+    ${cat !== 'Annotate' && cat !== 'Code' && beh !== 'source' && !['dns', 'monitor'].includes(n.type) ? `<div class="bd-row">${field('Replicas', `<input type="number" min="1" max="9999" data-p="replicas" value="${n.props?.replicas || 1}">`)}${t[4] ? field('Capacity / instance (req/s)', `<input type="number" min="1" data-p="cap" value="${n.props?.cap ?? ''}" placeholder="${t[4]}">`) : ''}</div>` : ''}
     ${beh === 'cache' ? field('Hit ratio (%)', `<input type="number" min="0" max="100" data-p="hit" value="${n.props?.hit ?? (n.type === 'cdn' ? 90 : 80)}">`, 'Only misses continue to the next component.') : ''}
     ${u !== null && u !== undefined ? `<div class="bd-util ${u > 1 ? 'bad' : u > .75 ? 'warn' : 'good'}"><b>${fmt(SIM.flow[n.id])}/s</b> of ${fmt(capOf(n))}/s capacity · ${Math.round(u * 100)}%<span class="bar"><i style="width:${Math.min(100, u * 100)}%"></i></span></div>` : ''}
     ${field('Colour', `<div class="bd-sw">${SWATCH.map(c => `<button data-color="${c}" style="background:${c || CATS[cat]}" class="${(n.color || '') === c ? 'on' : ''}" title="${c ? c : 'default'}"></button>`).join('')}</div>`)}
