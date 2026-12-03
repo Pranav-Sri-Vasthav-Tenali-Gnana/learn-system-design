@@ -13,7 +13,7 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 
 ## Architecture
 - `index.html` (gate) / `dev.html` (no gate, local only), `css/style.css` (shared engine styles), `css/board.css` (board, simulators, test additions).
-- `js/course.js`: 18 modules, 102 lessons, `READY` set. `js/lessons/mXX.js`: lesson content (same schema as learn-sql/learn-rest-api; see their BUILD_PLAN). Optional node field `t2` = Design Board type used by “Open on board”.
+- `js/course.js`: 22 modules, 130 lessons, `READY` set (all 22 since 2026-12-03). `js/lessons/mXX.js`: lesson content (same schema as learn-sql/learn-rest-api; see their BUILD_PLAN). Optional node field `t2` = Design Board type used by “Open on board”.
 - `js/app.js`: router (`#/<lesson>/<step>`, `#/playground/<tool>`, `#/board`, `#/cheatsheets/<mid|guide-*>`, `#/test/<lesson>`), lesson player, “Open on board” button, reading reference badge, coming-soon stubs.
 - `js/scene.js`: SVG lesson diagrams (exports `ICONS`, reused by the board).
 - `js/board.js` + `js/board-data.js`: Design Board. Data model per board: `{id, name, nodes[{id,type,x,y,w?,h?,label,sub,notes?,color?,props{qps,replicas,cap,hit}}], edges[{id,from,to,label,style:'sync'|'async'|'data',dir?,share?}], notes, view, challenge}`.
@@ -55,11 +55,15 @@ Validate: `node tools/check.mjs` (lessons) and `node tools/checktests.mjs [m01 �
 - [x] m14–m17 Interview designs (all SDI Vol. 1 & 2 problems; m17 money/data/scale done 2026-12-03)
 - [x] m18 Designing AI Systems (2026-12-03: LLM serving, RAG, vector search, feature store, LLM gateway; 12 steps each, runnable Python)
 - [ ] More simulators for later modules (replication lag, partitions/hot spots, Raft election, 2PC, LSM compaction, stream windows)
-- [ ] More board templates/challenges as interview modules land (KV store, crawler, video already exist as templates)
+- [ ] (optional) More board templates/challenges for m17–m22 designs (payment, RAG, LLM serving…); every template must pass its own challenge with review 94–100 (KV store, crawler, video already exist as templates)
 - [x] Published 2026-12-02: https://github.com/Pranav-Sri-Vasthav-Tenali-Gnana/learn-system-design → https://pranav-sri-vasthav-tenali-gnana.github.io/learn-system-design/ (Pages from main /). Hub card ‘sys’ now points here (replaced the external designed-to-scale link); update lessons/modules counts on the hub card as modules land.
 - Note: `gh` CLI token on this machine is invalid; `git push` works via Git Credential Manager. The repo was created through the user’s Chrome (Claude in Chrome).
 
 When adding a module: write `js/lessons/mXX.js` (≥10 steps per lesson), `js/tests/mXX.js` (45 per lesson), add the id to `READY`, run both checkers, step through every lesson in the browser, then update this file.
+
+## Workflow notes for long content runs (2026-12-03)
+- Lesson/test fragments were written per lesson in the session scratchpad and concatenated into `js/lessons/mXX.js` / `js/tests/mXX.js`; edit the module files directly now.
+- Every lesson’s `code` block was extracted and executed with `python -I` (all run on Windows cp1252 consoles: keep print output ASCII). Template-literal gotcha: a Python f-string containing `${` must be written `\${` in the JS source.
 
 ## External resources (Read & watch)
 `js/resources.js` holds 162 concepts (article + video each) from Jam with AI's “System Design for Engineers: All concepts in One Place” (credited on every card; URL stored without any tracking token). `LESSONS` maps concept → Fanout lesson ids; each lesson page shows a READ & WATCH card, and Cheatsheets → “Read & watch: 162 concepts” lists all 17 parts, the ⭐ essentials, follow-up questions and start-here videos. When adding lessons, extend `LESSONS` if a concept fits better.
