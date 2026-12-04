@@ -3,6 +3,7 @@ import { Scene } from './scene.js';
 import { renderPlayground } from './playground.js';
 import { renderBoard, boardFromLesson } from './board.js';
 import { renderTest } from './test.js';
+import { renderProjects, leaveProjects } from './projects.js';
 import { GUIDES } from './guides.js';
 import { lessonResourcesHTML, resourcesGuideHTML } from './resources.js';
 GUIDES['guide-resources'] = ['Read & watch: 162 concepts', resourcesGuideHTML(id => MODULES.flatMap(m => m.ls).find(l => l[0] === id)?.[1] || id)];
@@ -234,7 +235,7 @@ function showHome() {
       <h1>Learn system design<br><em>one bottleneck at a time.</em></h1>
       <p>From one server to millions of users, from B-trees to Raft, from a URL shortener to LLM serving. Every concept is an animated story: a setup, a problem, a fix, the trade-off and a recap. Then break things in the simulators, sketch your own designs on an infinite board, and test yourself.</p>
       <p class="note" style="font-size:13px">Built on the ideas in <i>Designing Data-Intensive Applications</i> (Kleppmann) and <i>System Design Interview</i> Vol. 1 &amp; 2 (Xu). Each lesson lists the chapter to read next.</p>
-      <div class="cta"><a class="btn primary" href="#/${nextL.id}/1">${done ? 'Continue' : 'Start learning'}: ${esc(nextL.t)} →</a><a class="btn" href="#/board">Design Board</a><a class="btn" href="#/playground">Simulators</a><a class="btn" href="#/test">Test yourself</a></div></div>
+      <div class="cta"><a class="btn primary" href="#/${nextL.id}/1">${done ? 'Continue' : 'Start learning'}: ${esc(nextL.t)} →</a><a class="btn" href="#/board">Design Board</a><a class="btn" href="#/playground">Simulators</a><a class="btn" href="#/test">Test yourself</a><a class="btn" href="#/projects">Guided projects</a></div></div>
       <div class="stats"><div><b>${LESSONS.length}</b><small>lessons</small></div><div><b>${done}</b><small>completed</small></div><div><b>${MODULES.length}</b><small>modules</small></div></div></div>
     ${[...new Set(MODULES.map(m => m.g))].map(g => `<div class="section-title">${esc(g.toUpperCase())}</div>
     <div class="grid">${MODULES.map((m, i) => m.g !== g ? '' : `<div class="card mcard"><div class="hd"><span class="num">MODULE ${String(i + 1).padStart(2, '0')}</span><span class="badge" style="border-color:${m.c};color:${m.c}">${m.lv}</span></div>
@@ -299,7 +300,8 @@ document.addEventListener('keydown', e => {
 function route() {
   navToken++;                                   // invalidate any lesson still loading from a previous route
   const parts = location.hash.replace(/^#\/?/, '').split('/');
-  const tab = ['playground', 'board', 'cheatsheets', 'test'].includes(parts[0]) ? parts[0] : 'learn';
+  const tab = ['playground', 'board', 'cheatsheets', 'test', 'projects'].includes(parts[0]) ? parts[0] : 'learn';
+  if (tab !== 'projects') leaveProjects();
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   side.classList.remove('open');
   document.body.classList.toggle('full', tab === 'board');
@@ -307,6 +309,7 @@ function route() {
   if (parts[0] === 'playground') { curL = null; renderSide(null); renderPlayground(view, parts[1]); }
   else if (parts[0] === 'board') { curL = null; renderBoard(view, parts[1]); }
   else if (parts[0] === 'cheatsheets') showCheats(parts[1]);
+  else if (parts[0] === 'projects') { curL = null; renderProjects(view, parts, { md, hl }); }
   else if (parts[0] === 'test') { curL = null; renderTest(view, parts[1], { md, renderSide, hl }).then(() => { view.scrollTop = 0; }); }
   else if (parts[0] && byId[parts[0]]) {
     if (curL && curL.id === parts[0]) { const i = (+parts[1] || 1) - 1; if (i !== curIdx) { curIdx = Math.min(i, curL.steps.length - 1); renderStep(); } }

@@ -92,6 +92,13 @@ function makeBoard(name, tpl) {
 // Copies a lesson diagram (at its current step) into a new board. Called from the lesson page.
 const ICON2TYPE = { server: 'service', db: 'sql', user: 'client', search: 'search', globe: 'cdn', shield: 'waf', bolt: 'cache', layers: 'queue', chart: 'monitor', llm: 'llm', brain: 'embed', lock: 'auth', key: 'kv', clock: 'cron', gear: 'worker', chat: 'ws', route: 'gateway', scale: 'lb', flag: 'idgen', folder: 'obj', doc: 'obj', grid: 'warehouse', sparkle: 'vector', graph: 'nosql', code: 'service', tool: 'service', filter: 'gateway', eye: 'monitor', dollar: 'extapi', chip: 'iot', play: 'service' };
 export function boardFromLesson(L, st) {
+  const { nodes, edges } = sceneToBoard(L.nodes, st);
+  const b = makeBoard(`${L.t} (from lesson)`, { nodes, edges, notes: `Copied from the lesson “${L.t}”. Edit freely: add replicas, caches and queues, then turn on Simulate traffic and run a Review.` });
+  store(b);
+}
+// Converts a lesson/project diagram state into board nodes and edges (positions scaled for the board).
+export function sceneToBoard(defs = {}, st = {}) {
+  const L = { nodes: defs };
   const shown = new Set(st.show || Object.keys(L.nodes || {}));
   const nodes = [];
   for (const [id, d0] of Object.entries(L.nodes || {})) {
@@ -102,12 +109,11 @@ export function boardFromLesson(L, st) {
     if (d.t2) type = d.t2;
     const label = d.k === 'text' ? (d.t || d.l || '') : d.k === 'chips' ? `${d.l ? d.l + ': ' : ''}${(d.c || []).join(', ')}` : String(d.l || '').replace(/\n/g, ' ');
     const extra = d.k === 'class' ? { fields: (d.fs || []).join('\n'), methods: (d.ms || []).join('\n') } : {};
-    nodes.push({ id, type, x: Math.round(d.x * 1.35), y: Math.round(d.y * 1.35), label, sub: d.k === 'text' ? '' : (d.sub || ''), ...extra, props: d.k === 'user' ? { qps: 1000 } : {} });
+    nodes.push({ id, type, x: Math.round(d.x * 1.35), y: Math.round(d.y * 1.35), label, sub: d.k === 'text' ? '' : (d.sub || ''), ...extra, props: d.k === 'user' ? { qps: 1000 } : { ...(d.props || {}) } });
   }
   const ids = new Set(nodes.map(n => n.id));
   const edges = (st.f || []).filter(([a, b]) => ids.has(a) && ids.has(b)).map(([a, b, kind, label], i) => ({ id: `e${i}_${a}_${b}`, from: a, to: b, label: label || '', style: kind === 'acc2' ? 'async' : kind === 'dim' ? 'data' : 'sync' }));
-  const b = makeBoard(`${L.t} (from lesson)`, { nodes, edges, notes: `Copied from the lesson “${L.t}”. Edit freely: add replicas, caches and queues, then turn on Simulate traffic and run a Review.` });
-  store(b);
+  return { nodes, edges };
 }
 
 /* ---------------- module state ---------------- */
@@ -245,6 +251,10 @@ function helpers() {
   };
   return {
     has: (t, n = 1) => of(t).length >= n, count: t => of(t).length, link, reach,
+    // label helpers for guided-project checks: named(/shortener/i), linkN(/api/i, /cache/i), async(types, types)
+    named: re => B.nodes.some(n => re.test(n.label || '')),
+    linkN: (ra, rb) => B.edges.some(e => ra.test(node(e.from)?.label || '') && rb.test(node(e.to)?.label || '')),
+    async: (a, b) => B.edges.some(e => e.style === 'async' && arr(a).includes(node(e.from)?.type) && arr(b).includes(node(e.to)?.type)),
     rep: (t, n) => of(t).some(x => +(x.props?.replicas || 1) >= n),
     noOverload: () => B.nodes.some(n => T(n)[5] === 'source') && Object.values(S.util).every(u => u === null || u <= 1),
   };
@@ -662,9 +672,15 @@ function sideReview() {
 const mdl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function sideChallenge() {
   const ch = CHALLENGES.find(c => c.id === B.challenge);
+  if (!ch && String(B.challenge).startsWith('proj:')) {   // a guided-project task opened after a reload: load its checks
+    panel.innerHTML = '<p class="note">Loading the project task…</p>';
+    const want = B.challenge;
+    import('./projects.js').then(m => m.registerTask(want)).then(() => { if (B && B.challenge === want) side(); });
+    return;
+  }
   if (!ch) {
     panel.innerHTML = `<h3>Challenges</h3><p class="note">Design a system from a brief. Each challenge creates a fresh board with the traffic set; the requirements tick themselves as your design meets them. Compare with a reference design when you are done.</p>
-      ${CHALLENGES.map(c => `<div class="bd-ch"><b>${esc(c.title)}</b><p>${esc(c.brief)}</p><button class="btn primary" data-ch="${c.id}">Start</button> <a class="btn" href="#/${c.lesson}/1">Lesson</a></div>`).join('')}`;
+      ${CHALLENGES.filter(c => !c.proj).map(c => `<div class="bd-ch"><b>${esc(c.title)}</b><p>${esc(c.brief)}</p><button class="btn primary" data-ch="${c.id}">Start</button> <a class="btn" href="#/${c.lesson}/1">Lesson</a></div>`).join('')}`;
     return;
   }
   SIM = simulate();
@@ -673,8 +689,24 @@ function sideChallenge() {
   panel.innerHTML = `<h3>${esc(ch.title)}</h3><p class="note">${esc(ch.brief)}</p>
     <div class="bd-score"><b class="${done === res.length ? 'good' : 'warn'}">${done}/${res.length}</b><small>requirements met${done === res.length ? '<br>🎉 All met. Now run a Review and compare with the reference.' : ''}</small></div>
     <ul class="bd-checks">${res.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i>${esc(t)}</li>`).join('')}</ul>
-    <p class="note">Traffic: set your client node to <b>${fmt(ch.qps)}/s</b> (already set if you started from the challenge). Capacity per instance uses the defaults in the inspector unless you change them.</p>
-    <div class="bd-btns"><button class="btn" data-a="ref">Open reference design</button><a class="btn" href="#/${ch.lesson}/1">Lesson</a><button class="btn" data-a="leave">Leave challenge</button></div>`;
+    ${ch.proj && !ch.qps ? '' : `<p class="note">Traffic: set your client node to <b>${fmt(ch.qps)}/s</b> (already set if you started from the challenge). Capacity per instance uses the defaults in the inspector unless you change them.</p>`}
+    ${ch.proj ? `<div class="bd-btns"><a class="btn primary" href="${ch.back}">← Back to the project</a>${ch.refTpl ? '<button class="btn" data-a="ref">Open reference design</button>' : ''}</div>`
+    : `<div class="bd-btns"><button class="btn" data-a="ref">Open reference design</button><a class="btn" href="#/${ch.lesson}/1">Lesson</a><button class="btn" data-a="leave">Leave challenge</button></div>`}`;
+  if (ch.proj) { const k = 'fanout:projpass:' + ch.id.slice(5); if (done === res.length) localStorage.setItem(k, '1'); }
+}
+
+// Guided projects: register a task's live checks as a challenge and open a board for it.
+// spec: { id: 'proj:<project>:<step>', title, brief, checks, qps, back, nodes?, edges?, refTpl? }
+export function registerChallenge(spec) {
+  const i = CHALLENGES.findIndex(c => c.id === spec.id), ch = { ...spec, proj: true };
+  if (i >= 0) CHALLENGES[i] = ch; else CHALLENGES.push(ch);
+}
+export function startProjectTask(spec) {
+  registerChallenge(spec);
+  const b = makeBoard(spec.title, { nodes: spec.nodes || [], edges: spec.edges || [], notes: spec.brief });
+  b.challenge = spec.id;
+  store(b);
+  localStorage.setItem('fanout:boardtab', 'challenge');
 }
 
 /* ---------------- toolbar menus ---------------- */
@@ -817,7 +849,7 @@ export function renderBoard(view) {
     if (a === 'rev' && ed) return mutate(() => { [ed.from, ed.to] = [ed.to, ed.from]; });
     if (a === 'zone') return mutate(() => { const bb = bbox(ns); const z = { id: uid(), type: 'zone', x: bb.x + bb.w / 2, y: bb.y + bb.h / 2 - 10, w: bb.w + 60, h: bb.h + 70, label: 'Zone', sub: '', props: {} }; B.nodes.unshift(z); sel = new Set([z.id]); });
     if (a.startsWith('al-') || a.startsWith('di-')) return mutate(() => align(a, ns));
-    if (a === 'ref') { const ch = CHALLENGES.find(c => c.id === B.challenge); const t = TEMPLATES.find(x => x.id === ch.template); if (t) newFrom(t, { name: 'Reference: ' + t.name }); tab = 'review'; side(); return; }
+    if (a === 'ref') { const ch = CHALLENGES.find(c => c.id === B.challenge); const t = ch.refTpl || TEMPLATES.find(x => x.id === ch.template); if (t) newFrom(t, { name: 'Reference: ' + t.name }); tab = 'review'; side(); return; }
     if (a === 'leave') { B.challenge = null; store(B); side(); }
   };
   bindCanvas();
@@ -834,6 +866,7 @@ function mountBoard() {
   const x = idx();
   let id = x.cur && loadB(x.cur) ? x.cur : x.list.find(b => loadB(b.id))?.id;
   if (!id) { const b = makeBoard('My first design', TEMPLATES.find(t => t.id === 'web-scale')); store(b); id = b.id; toast('Welcome! This starter design is yours to edit. Templates and Challenges are above and on the right.'); }
+  if (localStorage.getItem('fanout:boardtab') === 'challenge') { localStorage.removeItem('fanout:boardtab'); tab = 'challenge'; simOn = true; }
   open(id, !loadB(id)?.view);
 }
 function align(a, ns) {
