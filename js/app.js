@@ -6,7 +6,9 @@ import { renderTest } from './test.js';
 import { renderProjects, leaveProjects } from './projects.js';
 import { GUIDES } from './guides.js';
 import { lessonResourcesHTML, resourcesGuideHTML } from './resources.js';
+import { lessonPracticeHTML, practiceGuideHTML } from './practice.js';
 GUIDES['guide-resources'] = ['Read & watch: 162 concepts', resourcesGuideHTML(id => MODULES.flatMap(m => m.ls).find(l => l[0] === id)?.[1] || id)];
+GUIDES['guide-practice'] = ['NeetCode & takeUforward', practiceGuideHTML(MODULES)];
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view'), side = $('#side');
@@ -109,6 +111,7 @@ function lessonShell(L) {
       <div class="card step" id="stepPanel"></div>
       <div class="card learn"><h3>YOU'LL LEARN</h3><ul id="learnList">${(L.learn || []).map(x => `<li><i>✓</i><span>${md(x)}</span></li>`).join('')}</ul></div>
       ${lessonResourcesHTML(L.id)}
+      ${lessonPracticeHTML(L.id)}
       <a class="card learn testlink" href="#/test/${L.id}"><h3>TEST YOURSELF</h3><span>Practice questions for this lesson: multiple choice, estimates, theory and design tasks →</span></a>
       ${L.quiz?.length ? `<div class="card quiz" id="quiz"><h3>CHECK YOURSELF</h3>${L.quiz.map((q, qi) => `<div class="q" data-q="${qi}"><p>${md(q[0])}</p>${q[1].map((o, oi) => `<button data-o="${oi}">${md(o)}</button>`).join('')}<div class="why" hidden>${md(q[3] || '')}</div></div>`).join('')}</div>` : ''}
     </div></div>`;
