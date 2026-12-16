@@ -95,3 +95,6 @@ Conventions for LLD lessons:
 - Add every lesson to `js/resources.js` LESSONS where an existing concept fits (e.g. #6 monolith vs microservices, #22, #37 locks, #53 scheduler); optionally add new curated LLD links in a separate list.
 - DONE 2026-12-03: `k: 'class'` node kind in scene.js (fields `l`, `sub` = «stereotype» when it starts with «, `fs` = fields[], `ms` = methods[]; height is computed) and a `class` board type (category Code; `fields`/`methods` newline strings, editable in the inspector, kept by JSON import; Open on board converts lesson class nodes).
 - Lesson text supports `[label](https://…)` links (md() in app.js) — used for Dunder Module 09 links (`https://pranav-sri-vasthav-tenali-gnana.github.io/learn-python/#/dp-<pattern>/1`).
+
+## Class recordings (LogicMojo, added 2026-12-16)
+User request: link every class recording from their Drive folder “LogicMojo-SD” next to the matching topics. `js/recordings.js` holds the 23 classes (recording, notes, diagram, folder; Drive file ids) and maps each to 1–6 Fanout lessons; lessons show a CLASS RECORDINGS card above READ & WATCH, and Cheatsheets → “Class recordings (LogicMojo)” lists them all. The links only open for the Drive owner (files are not shared publicly).

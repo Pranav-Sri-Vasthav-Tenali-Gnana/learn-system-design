@@ -7,8 +7,10 @@ import { renderProjects, leaveProjects } from './projects.js';
 import { GUIDES } from './guides.js';
 import { lessonResourcesHTML, resourcesGuideHTML } from './resources.js';
 import { lessonPracticeHTML, practiceGuideHTML } from './practice.js';
+import { lessonRecordingsHTML, recordingsGuideHTML } from './recordings.js';
 GUIDES['guide-resources'] = ['Read & watch: 162 concepts', resourcesGuideHTML(id => MODULES.flatMap(m => m.ls).find(l => l[0] === id)?.[1] || id)];
 GUIDES['guide-practice'] = ['NeetCode & takeUforward', practiceGuideHTML(MODULES)];
+GUIDES['guide-recordings'] = ['Class recordings (LogicMojo)', recordingsGuideHTML(id => MODULES.flatMap(m => m.ls).find(l => l[0] === id)?.[1] || id)];
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view'), side = $('#side');
@@ -110,6 +112,7 @@ function lessonShell(L) {
     <div class="rcol">
       <div class="card step" id="stepPanel"></div>
       <div class="card learn"><h3>YOU'LL LEARN</h3><ul id="learnList">${(L.learn || []).map(x => `<li><i>✓</i><span>${md(x)}</span></li>`).join('')}</ul></div>
+      ${lessonRecordingsHTML(L.id)}
       ${lessonResourcesHTML(L.id)}
       ${lessonPracticeHTML(L.id)}
       <a class="card learn testlink" href="#/test/${L.id}"><h3>TEST YOURSELF</h3><span>Practice questions for this lesson: multiple choice, estimates, theory and design tasks →</span></a>
