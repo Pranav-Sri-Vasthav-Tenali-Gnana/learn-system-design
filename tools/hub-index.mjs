@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 const BASE = 'https://pranav-sri-vasthav-tenali-gnana.github.io/';
 const COURSES = [
   ['py', 'learn-python', 'Dunder · Python'],
+  ['java', 'learn-java', 'Bytecode · Java'],
   ['sql', 'learn-sql', 'Joinery · SQL'],
   ['rest', 'learn-rest-api', 'REST APIs'],
   ['fast', 'learn-fastapi', 'FastAPI'],
